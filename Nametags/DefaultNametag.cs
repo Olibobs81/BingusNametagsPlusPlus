@@ -2,7 +2,6 @@ using BingusNametagsPlusPlus.Attributes;
 using BingusNametagsPlusPlus.Classes;
 using BingusNametagsPlusPlus.Interfaces;
 using BingusNametagsPlusPlus.Utilities;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace BingusNametagsPlusPlus.Nametags;
@@ -21,29 +20,23 @@ public class DefaultNametag : IBaseNametag
             nametag.AddStyle("color", $"#{nametagColor}");
         }
 
-        if (Config.Current.CustomNametags && nametag.Owner.Creator.GetPlayerRef().CustomProperties.TryGetValue("BingusNametags++", out var rawData))
+        if (Config.Current.CustomNametags && NetworkingManager.BNPreferences[nametag.Owner.Creator] is PlayerPreferences prefs)
         {
-            var data = (Dictionary<string, object>)rawData;
 
-            var color = (string)data["Color"];
-            var bold = (bool)data["isBold"];
-            var italic = (bool)data["isItalic"];
-            var underlined = (bool)data["isUnderlined"];
-
-            if (NametagAppearance.TryParseColor(color, out var parsedColor))
+            if (NametagAppearance.TryParseColor(prefs.Color, out var parsedColor))
                 nametag.AddStyle("color", $"#{ColorUtility.ToHtmlStringRGB(parsedColor)}");
 
-            if (bold)
+            if (prefs.IsBold)
                 nametag.AddStyle("b");
             else
                 nametag.RemoveStyle("b");
 
-            if (italic)
+            if (prefs.IsItalic)
                 nametag.AddStyle("i");
             else
                 nametag.RemoveStyle("i");
 
-            if (underlined)
+            if (prefs.IsUnderlined)
                 nametag.AddStyle("u");
             else
                 nametag.RemoveStyle("u");

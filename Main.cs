@@ -62,6 +62,7 @@ public class Main : MonoBehaviour
 
         LogManager.Log("Nametags have been loaded. yay [4/4]");
 
+        NetworkingManager.Init();
         NetworkSystem.Instance.OnReturnedToSinglePlayer += API.ClearPlatformCache;
 
         // summary
@@ -118,7 +119,6 @@ public class Main : MonoBehaviour
 
     public void LateUpdate()
     {
-        NetworkingManager.SetNetworkedProperties();
         UIManager.Tick();
     }
 
